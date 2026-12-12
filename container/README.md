@@ -17,6 +17,13 @@ It needs Bored Manager **0.4.0** or newer, and installs switched off; enable
 it in the same place. Source, issues and changelog live in
 [FireStarsSoft/Bored-Manager-Container](https://github.com/FireStarsSoft/Bored-Manager-Container).
 
+## Upgrading from the Docker module
+
+The module id changed from `docker` to `container` in 3.0.0. The app migrates
+the enabled state, Overview widget settings and update intervals. The old
+`docker` metrics stream is not converted: `container` starts a new history
+stream, and the old files expire under their existing retention policy.
+
 ## What it adds
 
 | Where | What |
@@ -73,6 +80,7 @@ On demand: `docker images|volume ls|network ls`, `docker inspect`, `docker logs 
 |---|---|
 | Update intervals → **Container** (fast) | how often containers, instances and their stats are read |
 | Update intervals → **Container** (slow) | how often disk usage is read; `Manual only` reads it once and then only on request |
+| Data collection → **Container metrics** | `Always (background)` (default), `While page/card is visible` or `Off` for fast Docker/Incus collection; the slow storage inventory runs independently |
 | Overview → **Containers**, **Container resources** | which widgets are shown |
 | Data & storage | whether the `container` history stream is written, and for how long |
 
